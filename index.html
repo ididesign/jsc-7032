@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://*.supabase.co; base-uri 'none'; form-action 'none'">
+<title>JSC #7032 — Find Our Weekly Meeting Time</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/styles.css">
+<script src="vendor/supabase-2.121.0.js" defer></script>
+<script type="module" src="js/participant.js"></script>
+</head>
+<body>
+<main class="page">
+  <header class="intro">
+    <p class="group">JSC #7032</p>
+    <h1>Find our weekly meeting time</h1>
+    <p>Welcome! We're six people supporting, motivating, and helping each other through our job searches. Mark when you're usually free, and we'll find 60–90 minutes a week that works for the group.</p>
+    <p class="muted">Takes about two minutes. Only our moderator sees your answers.</p>
+  </header>
+
+  <section class="card message" id="message" role="status"><p>Loading the poll…</p></section>
+
+  <form id="form" hidden novalidate>
+    <div class="notice" id="editing" hidden>
+      <span>You're editing your saved answers.</span>
+      <button type="button" class="quiet" id="start-over">Not you? Start a new response</button>
+    </div>
+
+    <section class="card">
+      <h2>About you</h2>
+      <div class="fields">
+        <label class="field">Your name
+          <input id="name" name="name" autocomplete="name" maxlength="60" required aria-describedby="name-error">
+          <span class="error" id="name-error" hidden>Please enter your name.</span>
+        </label>
+        <label class="field">Your time zone
+          <select id="zone"></select>
+        </label>
+      </div>
+      <p class="muted" id="zone-note"></p>
+    </section>
+
+    <section class="card">
+      <h2>Your usual week</h2>
+      <p>When could you meet <strong>most weeks</strong>? Include weekends only if they work for you.</p>
+      <p class="tip"><strong>Choose as many times as you like.</strong>
+        <span class="wide-only">Each block is 1 hour. Click one, or press and drag to select several hours or days at once. Click a day's name to select the whole day.</span>
+        <span class="phone-only">Pick a day, then tap every hour you're free.</span></p>
+      <div id="weekly" class="picker" role="group" aria-label="Your usual weekly availability"></div>
+      <div class="picker-foot">
+        <span id="weekly-total" role="status"></span>
+        <button type="button" class="quiet" id="weekly-clear">Clear all</button>
+      </div>
+      <p class="error" id="weekly-error" hidden>Please select at least one time you're usually free.</p>
+    </section>
+
+    <section class="card">
+      <h2>Anything else?</h2>
+      <label class="field">Notes <span class="muted">(optional)</span>
+        <textarea id="notes" rows="3" maxlength="1000" placeholder="For example: school pickup at 3 PM on Tuesdays"></textarea>
+      </label>
+    </section>
+
+    <p class="error submit-error" id="submit-error" role="alert" hidden></p>
+    <button class="primary" id="submit">Send my availability</button>
+  </form>
+
+  <section class="card done" id="done" tabindex="-1" hidden>
+    <h2 id="done-title"></h2>
+    <p id="done-summary"></p>
+    <h3>Need to change something later?</h3>
+    <p>Use your private edit link. Save it somewhere safe, because anyone who has it can change your answers.</p>
+    <div class="copy-row">
+      <input id="edit-link" readonly aria-label="Your private edit link">
+      <button type="button" class="secondary" id="copy-link">Copy link</button>
+    </div>
+    <p><button type="button" class="quiet" id="edit-again">Change my answers now</button></p>
+  </section>
+</main>
+</body>
+</html>

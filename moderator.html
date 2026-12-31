@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://*.supabase.co; base-uri 'none'; form-action 'none'">
+<title>Moderator · JSC #7032</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/styles.css">
+<script src="vendor/supabase-2.121.0.js" defer></script>
+<script type="module" src="js/moderator.js"></script>
+</head>
+<body>
+<main class="page wide">
+  <section class="card message" id="message" role="status"><p>Loading…</p></section>
+
+  <section class="card login" id="login" hidden>
+    <h1>Moderator sign-in</h1>
+    <form id="login-form">
+      <label class="field">Email <input id="email" type="email" autocomplete="username" required></label>
+      <label class="field">Password <input id="password" type="password" autocomplete="current-password" required></label>
+      <p class="error" id="login-error" role="alert" hidden></p>
+      <button class="primary">Sign in</button>
+    </form>
+  </section>
+
+  <div id="dashboard" class="page wide" hidden>
+    <header class="top">
+      <div>
+        <p class="group">JSC #7032</p>
+        <h1 id="count"></h1>
+      </div>
+      <div class="top-actions">
+        <button class="quiet" id="refresh">Refresh</button>
+        <button class="quiet" id="sign-out">Sign out</button>
+        <button class="primary" id="copy-invite">Copy invite link</button>
+      </div>
+    </header>
+    <ul class="replies" id="replies" aria-label="Who has replied"></ul>
+
+    <section class="card">
+      <div class="row">
+        <h2>Best times to meet</h2>
+        <div class="segmented" id="length" role="group" aria-label="Meeting length">
+          <button data-value="2">60 min</button><button data-value="3">90 min</button>
+        </div>
+      </div>
+      <p class="muted" id="best-note"></p>
+      <ol class="best" id="best"></ol>
+      <p class="muted" id="clock-note"></p>
+    </section>
+
+    <section class="card">
+      <h2>Group availability</h2>
+      <div class="controls">
+        <label class="field">Show <select id="who"></select></label>
+        <label class="field">Time zone <select id="zone"></select></label>
+      </div>
+      <p class="muted" id="heat-note"></p>
+      <div class="heat" id="heat"></div>
+      <p class="detail" id="detail" role="status"></p>
+      <details>
+        <summary>All times, ranked by how many people are free</summary>
+        <dl class="ranked" id="ranked"></dl>
+      </details>
+    </section>
+
+    <section class="card">
+      <div class="row"><h2>Members</h2><button class="secondary" id="export">Export CSV</button></div>
+      <ul class="members" id="members"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Poll settings</h2>
+      <div class="settings">
+        <div>
+          <label class="field">People in the group <input type="number" id="size" min="2" max="20"></label>
+          <p class="error" id="settings-error" role="alert" hidden></p>
+          <button class="secondary" id="save-settings">Save settings</button>
+        </div>
+        <div>
+          <h3>Start over</h3>
+          <p class="muted">Deletes every response. Export a CSV first if you want to keep them.</p>
+          <button class="secondary" id="reset">Reset poll…</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <form method="dialog">
+    <h2 id="dialog-title"></h2>
+    <p id="dialog-text"></p>
+    <label class="check" id="dialog-check" hidden><input type="checkbox"> <span></span></label>
+    <div class="buttons"><button class="secondary" value="no">Cancel</button><button class="danger" value="yes" id="dialog-yes"></button></div>
+  </form>
+</dialog>
+<p class="toast" id="toast" role="status" hidden></p>
+</body>
+</html>
